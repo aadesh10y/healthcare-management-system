@@ -1,0 +1,124 @@
+// User Roles
+export const ROLES = {
+  ADMIN: 'Admin',
+  DOCTOR: 'Doctor',
+  NURSE: 'Nurse',
+  RECEPTIONIST: 'Receptionist',
+  LAB_TECHNICIAN: 'Lab Technician',
+};
+
+// Permissions
+export const PERMISSIONS = {
+  VIEW_PATIENTS: 'view_patients',
+  CREATE_PATIENTS: 'create_patients',
+  EDIT_PATIENTS: 'edit_patients',
+  DELETE_PATIENTS: 'delete_patients',
+  VIEW_RECORDS: 'view_records',
+  CREATE_RECORDS: 'create_records',
+  EDIT_RECORDS: 'edit_records',
+  DELETE_RECORDS: 'delete_records',
+  MANAGE_USERS: 'manage_users',
+  MANAGE_ROLES: 'manage_roles',
+  VIEW_AUDIT_LOGS: 'view_audit_logs',
+};
+
+// Audit Actions
+export const AUDIT_ACTIONS = {
+  CREATE: 'CREATE',
+  READ: 'READ',
+  UPDATE: 'UPDATE',
+  DELETE: 'DELETE',
+  LOGIN: 'LOGIN',
+  LOGOUT: 'LOGOUT',
+  FAILED_LOGIN: 'FAILED_LOGIN',
+  TWO_FA_SETUP: '2FA_SETUP',
+  TWO_FA_VERIFY: '2FA_VERIFY',
+  TWO_FA_FAILED: '2FA_FAILED',
+  PASSWORD_CHANGE: 'PASSWORD_CHANGE',
+  ACCOUNT_LOCKED: 'ACCOUNT_LOCKED',
+  ACCOUNT_UNLOCKED: 'ACCOUNT_UNLOCKED',
+  BLOCKED_ACCESS_ATTEMPT: 'BLOCKED_ACCESS_ATTEMPT',
+  IP_BLOCKED: 'IP_BLOCKED',
+  PORTAL_LOGIN: 'PORTAL_LOGIN',
+  FAILED_PORTAL_LOGIN: 'FAILED_PORTAL_LOGIN',
+  PATIENT_PASSWORD_CHANGE: 'PATIENT_PASSWORD_CHANGE',
+};
+
+// Resources
+export const RESOURCES = {
+  USER: 'User',
+  PATIENT: 'Patient',
+  MEDICAL_RECORD: 'MedicalRecord',
+  ROLE: 'Role',
+  AUDIT_LOG: 'AuditLog',
+};
+
+// Risk Categories
+export const RISK_CATEGORIES = {
+  LOW: 'Low',
+  MODERATE: 'Moderate',
+  HIGH: 'High',
+  VERY_HIGH: 'Very High',
+};
+
+// Record Types
+export const RECORD_TYPES = {
+  CONSULTATION: 'Consultation',
+  FOLLOW_UP: 'Follow-up',
+  EMERGENCY: 'Emergency',
+  LAB_TEST: 'Lab Test',
+  PROCEDURE: 'Procedure',
+};
+
+// Blood Types
+export const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+// Genders
+export const GENDERS = ['Male', 'Female', 'Other'];
+
+// 2FA Methods
+export const TWO_FA_METHODS = {
+  TOTP: 'totp',
+  EMAIL: 'email',
+  SMS: 'sms',
+};
+
+// Role Permissions Mapping
+export const ROLE_PERMISSIONS_MAP = {
+  [ROLES.ADMIN]: [
+    PERMISSIONS.VIEW_PATIENTS,
+    PERMISSIONS.CREATE_PATIENTS,
+    PERMISSIONS.EDIT_PATIENTS,
+    PERMISSIONS.DELETE_PATIENTS,
+    PERMISSIONS.VIEW_RECORDS,
+    PERMISSIONS.CREATE_RECORDS,
+    PERMISSIONS.EDIT_RECORDS,
+    PERMISSIONS.DELETE_RECORDS,
+    PERMISSIONS.MANAGE_USERS,
+    PERMISSIONS.MANAGE_ROLES,
+    PERMISSIONS.VIEW_AUDIT_LOGS,
+  ],
+  [ROLES.DOCTOR]: [
+    PERMISSIONS.VIEW_PATIENTS,
+    PERMISSIONS.EDIT_PATIENTS,
+    PERMISSIONS.VIEW_RECORDS,
+    PERMISSIONS.CREATE_RECORDS,
+    PERMISSIONS.EDIT_RECORDS,
+  ],
+  [ROLES.NURSE]: [
+    PERMISSIONS.VIEW_PATIENTS,
+    PERMISSIONS.VIEW_RECORDS,
+    PERMISSIONS.CREATE_RECORDS,
+    PERMISSIONS.EDIT_RECORDS,
+  ],
+  [ROLES.RECEPTIONIST]: [
+    PERMISSIONS.VIEW_PATIENTS,
+    PERMISSIONS.CREATE_PATIENTS,
+    PERMISSIONS.EDIT_PATIENTS,
+  ],
+  [ROLES.LAB_TECHNICIAN]: [
+    PERMISSIONS.VIEW_PATIENTS,
+    PERMISSIONS.VIEW_RECORDS,
+    PERMISSIONS.CREATE_RECORDS,
+  ],
+};

@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TOTP 2FA Setup - Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .qr-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        img {
+            max-width: 300px;
+            border: 2px solid #ddd;
+            padding: 10px;
+            background: white;
+        }
+        .secret {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            word-break: break-all;
+        }
+        .instructions {
+            background: #d1ecf1;
+            border: 2px solid #0c5460;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #0c5460;
+        }
+        .instructions ol {
+            margin: 10px 0;
+        }
+        .instructions li {
+            margin: 10px 0;
+        }
+        .warning {
+            background: #f8d7da;
+            border: 2px solid #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            color: #721c24;
+            margin: 20px 0;
+        }
+        .apps {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .app {
+            text-align: center;
+        }
+        .app-icon {
+            font-size: 48px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 TOTP 2FA Setup - Healthcare System</h1>
+
+        <div class="instructions">
+            <h3>📱 Setup Instructions:</h3>
+            <ol>
+                <li><strong>Download an Authenticator App</strong> (if you don't have one):
+                    <div class="apps">
+                        <div class="app">
+                            <div class="app-icon">📱</div>
+                            <div>Google Authenticator</div>
+                        </div>
+                        <div class="app">
+                            <div class="app-icon">🔐</div>
+                            <div>Authy</div>
+                        </div>
+                        <div class="app">
+                            <div class="app-icon">🛡️</div>
+                            <div>Microsoft Authenticator</div>
+                        </div>
+                    </div>
+                </li>
+                <li><strong>Scan the QR Code below</strong> with your authenticator app</li>
+                <li><strong>Or manually enter the secret key</strong> shown below</li>
+                <li><strong>Enter the 6-digit code</strong> from your app to verify and enable 2FA</li>
+            </ol>
+        </div>
+
+        <div class="qr-container">
+            <h2>📸 Scan this QR Code</h2>
+            <img src="data:image/png;base64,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" alt="TOTP QR Code" />
+        </div>
+
+        <div class="secret">
+            <h3>🔑 Secret Key (Manual Entry):</h3>
+            <div style="text-align: center; font-size: 20px; font-weight: bold;">
+                NUWHKXLRPFTEKRSVGBLCQSSFGE3UYMDIGZMGIVZRJIUCIL3IK5NQ
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong>
+            <ul>
+                <li>Save your secret key in a secure location (password manager)</li>
+                <li>You'll receive 10 backup codes after verification - save them!</li>
+                <li>Don't share this QR code or secret with anyone</li>
+            </ul>
+        </div>
+
+        <div class="instructions">
+            <h3>🔄 Next Steps:</h3>
+            <ol>
+                <li>After scanning, your app will show a 6-digit code that changes every 30 seconds</li>
+                <li>Use the verification script to enable 2FA:
+                    <pre style="background: #333; color: #fff; padding: 10px; border-radius: 5px;">node verify-2fa.js NUWHKXLRPFTEKRSVGBLCQSSFGE3UYMDIGZMGIVZRJIUCIL3IK5NQ YOUR_6_DIGIT_CODE</pre>
+                </li>
+                <li>Save the backup codes that will be generated</li>
+                <li>Try logging in with 2FA enabled!</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; color: #666;">
+            <p>Healthcare Management System - Secure 2FA Setup</p>
+            <p>Generated: 1/2/2026, 8:42:47 PM</p>
+        </div>
+    </div>
+</body>
+</html>
+    
